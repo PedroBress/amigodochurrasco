@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo do Churrasco - Seu churrasco, feito com amor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vermelho: #B22222;
+            --branco: #FFFFFF;
+            --marrom: #8B5A2B;
+            --bege: #FFD9B3;
+            --cinza: #333333;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--cinza);
+            line-height: 1.6;
+            background-color: var(--branco);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: var(--vermelho);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .botinsta {
+            margin-top: 20px;
+            background-color: #B22222;
+            border: none;
+            padding: 24px 150px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: block; 
+            width: fit-content; 
+            color: white;
+            margin: 20px auto; 
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--marrom);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(178, 34, 34, 0.3);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--vermelho);
+        }
+
+        .logo-icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--vermelho);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+        }
+
+        .logo-icon::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 20px;
+            background-color: var(--bege);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--vermelho);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--branco);
+            text-align: center;
+            padding: 150px 0 100px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--branco);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .slogan {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--bege);
+        }
+
+        /* Sobre */
+        .sobre {
+            background-color: var(--bege);
+        }
+
+        .sobre-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .sobre-texto {
+            flex: 1;
+        }
+
+        .sobre-imagem {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sobre-imagem img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Serviços */
+        .servicos {
+            background-color: var(--branco);
+        }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .servico-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .servico-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .servico-imagem {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .servico-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .servico-card:hover .servico-imagem img {
+            transform: scale(1.1);
+        }
+
+        .servico-conteudo {
+            padding: 20px;
+        }
+
+        .servico-conteudo h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Depoimentos */
+        .depoimentos {
+            background-color: var(--bege);
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .depoimento-card {
+            background-color: var(--branco);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .depoimento-texto {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .depoimento-autor {
+            font-weight: 600;
+            color: var(--vermelho);
+        }
+
+        .badge-satisfeito {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Como Funciona */
+        .como-funciona {
+            background-color: var(--branco);
+        }
+
+        .passos {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .passo {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .passo-numero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--vermelho);
+            color: var(--branco);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(rgba(178, 34, 34, 0.9), rgba(139, 90, 43, 0.9)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--branco);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta h2 {
+            color: var(--branco);
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--cinza);
+            color: var(--branco);
+            padding: 50px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--bege);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--bege);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--vermelho);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            .sobre-container {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .slogan {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">Amigo do Churrasco</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#contato" class="btn">Fazer Orçamento</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Amigo do Churrasco</h1>
+            <p class="slogan">Seu churrasco, feito com amor</p>
+            <p>Churrasco caseiro e acolhedor para suas reuniões familiares e pequenos eventos. Qualidade, carinho e preço justo que cabem no seu bolso.</p>
+            <a href="#contato" class="btn">Solicitar Orçamento</a>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <h2>Sobre Mim</h2>
+            <div class="sobre-container">
+                <div class="sobre-texto">
+                    <p>Sou João Marcio, apaixonado pela arte do churrasco há mais de uma década. Transformo cada evento em uma experiência única, unindo sabor, qualidade e dedicação em cada corte preparado.</p>
+                    <p>Meu trabalho vai muito além de assar carne, é sobre proporcionar momentos de alegria, reunir pessoas e celebrar boas histórias ao redor da brasa.</p>
+                    <p>Atendo desde encontros familiares até grandes festas, sempre prezando pelo atendimento personalizado e pelo uso dos melhores ingredientes.</p>
+                </div>
+                <div class="sobre-imagem">
+                    <img src="https://scontent-man2-1.xx.fbcdn.net/v/t39.30808-6/488251062_2951783381655850_139514670713192239_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFOzPCZ-SfJTsL0UyaVgJ5LYVPD68dOuWphU8Prx065auYdYQ1V5lBYk9pDcDnY2kqulp9lQCiI4iONsg0jl2Gl&_nc_ohc=RPXPvH96Kc8Q7kNvwG4Jqfz&_nc_oc=AdmJpIBX3lOyGeCV4qK04MCbdo0TOHMnmlLlitQDlPStN6-ppvXkzQLorJbdXtMb-OlSaZoRb_7_RYBpKu-580y7&_nc_zt=23&_nc_ht=scontent-man2-1.xx&_nc_gid=T5FLMM3PujsTew39KEkkWA&oh=00_AfdnHNpgKXLTEt1pOrkHCv0TOiWxZODoABDj_5VmFL21rQ&oe=68FC3891" alt="João Marcio - Amigo do Churrasco">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="servicos">
+        <div class="container">
+            <h2>Meus Serviços</h2>
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <div class="servico-imagem">
+                        <img src="https://lirp.cdn-website.com/33406c6e/dms3rep/multi/opt/picanha-aa0c51c6-1920w.jpg" alt="Churrasco completo">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h3>Churrasco Completo</h3>
+                        <p>Serviço completo de churrasco incluindo churrasqueiro experiente, todos os cortes de carne selecionados, acompanhamentos e bebidas.</p>
+                    </div>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-imagem">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Buffet de churrasco">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h3>Pratos Especiais</h3>
+                        <p>Opções de combinações exclusivas de sabores, cortes selecionados e acompanhamentos preparados com carinho, levo à sua mesa uma experiência completa e inesquecível.</p>
+                    </div>
+                </div>
+                <div class="servico-card">
+                    <div class="servico-imagem">
+                        <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Churrasco à la carte">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h3>Saladas</h3>
+                        <p>Preparadas com ingredientes frescos e selecionados, elas trazem leveza, cor e equilíbrio ao seu prato. Desde as clássicas, como maionese e vinagrete, até opções mais elaboradas com molhos especiais e combinações exclusivas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="depoimentos">
+        <div class="container">
+            <h2>O Que Nossos Clientes Dizem</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento-card">
+                    <div class="badge-satisfeito">Cliente Satisfeito</div>
+                    <p class="depoimento-texto">"Contratei o Amigo do Churrasco para o aniversário da minha mãe e foi incrível! Tudo perfeito, desde o atendimento até a qualidade das carnes. Recomendo de olhos fechados!"</p>
+                    <p class="depoimento-autor">- Cacilca</p>
+                </div>
+                <div class="depoimento-card">
+                    <div class="badge-satisfeito">Cliente Satisfeito</div>
+                    <p class="depoimento-texto">"Já contratamos várias vezes para reuniões de família. Sempre um atendimento personalizado e comida deliciosa. É como ter um amigo cuidando do nosso churrasco!"</p>
+                    <p class="depoimento-autor">- Terezinha</p>
+                </div>
+                <div class="depoimento-card">
+                    <div class="badge-satisfeito">Cliente Satisfeito</div>
+                    <p class="depoimento-texto">"Fizemos uma festa na empresa e o Amigo do Churrasco foi sensacional! Todos elogiaram a qualidade e o sabor. Com certeza contrataremos novamente."</p>
+                    <p class="depoimento-autor">- Guilherme</p>
+                </div>
+            </div>
+            <div>
+                <h2>Confira minhas redes sociais</h2>
+                <a href="https://www.instagram.com/amigodochurrasco_?igsh=MXByMnR2bXkxdTkybg==" class="botinsta" target="_blank">Instagram 📲</a>
+                <a href="https://www.facebook.com/share/16KYNAFTvH/" class="botinsta" target="_blank">Facebook 📲</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="como-funciona">
+        <div class="container">
+            <h2>Como realizamos seu evento</h2>
+            <div class="passos">
+                <div class="passo">
+                    <div class="passo-numero">1</div>
+                    <h3>Orçamento</h3>
+                    <p>Entre em contato e nos conte sobre seu evento. Faremos um orçamento personalizado.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">2</div>
+                    <h3>Planejamento</h3>
+                    <p>Definimos juntos o cardápio, quantidade de pessoas e todos os detalhes do seu evento.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">3</div>
+                    <h3>Preparação</h3>
+                    <p>Selecionamos os melhores ingredientes e preparamos tudo com muito carinho.</p>
+                </div>
+                <div class="passo">
+                    <div class="passo-numero">4</div>
+                    <h3>Execução</h3>
+                    <p>No dia do evento, cuidamos de tudo para que você e seus convidados aproveitem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contato" class="cta">
+        <div class="container">
+            <h2>Vamos Fazer Seu Churrasco?</h2>
+            <p>Entre em contato, solicite um orçamento personalizado para seu evento. Transforme seu evento em um momento especial com um churrasco feito com paixão e qualidade!</p>
+            <a href="https://wa.me/5514991216350?text=Oi! Gostaria de fazer um orçamento para o dia [DATA], [LOCAL], [Nº PESSOAS]." class="whatsapp-btn" target="_blank">
+                <i>📱</i> Solicitar Orçamento pelo WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Amigo do Churrasco</h3>
+                    <p>Seu churrasco, feito com amor. Serviços completos para reuniões familiares e pequenos eventos.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/amigodochurrasco_?igsh=MXByMnR2bXkxdTkybg==" target="_blank" aria-label="Instagram"><i>📷</i></a>
+                        <a href="https://www.facebook.com/share/16KYNAFTvH/" target="_blank" aria-label="Facebook"><i>📘</i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#sobre">Sobre Mim</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>✉️ joaomarcio.pcp@hotmail.com</li>
+                        <li>📍 Jaú, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 - Amigo do Churrasco. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fechar menu mobile após clicar em um link
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
